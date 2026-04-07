@@ -17,7 +17,7 @@ public class CSVLogger {
 
     public static void log(int time, int vm, double cpu, double ram, double bw, double score) {
         try {
-            writer.write(time + "," + vm + "," + cpu + "," + ram + "," + bw + "," + score + "\n");
+            writer.write(String.format("%d,%d,%.2f,%.2f,%.2f,%.2f%n", time, vm, cpu, ram, bw, score));
             writer.flush();
         } catch (Exception e) {}
     }
